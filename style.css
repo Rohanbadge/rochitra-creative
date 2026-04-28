@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Syne:wght@600;700;800&display=swap');
+
+:root {
+    /* Light Mode Variables */
+    --primary-bg: #f8fafc;
+    --secondary-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --neon-gold: #C5A000;
+    --neon-blue: #0066FF;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-shadow: rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+    /* Dark Mode Variables */
+    --primary-bg: #050505;
+    --secondary-bg: #080808;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --neon-gold: #FFD700;
+    --neon-blue: #00F0FF;
+    --border-color: rgba(255, 255, 255, 0.05);
+    --glass-bg: rgba(10, 10, 10, 0.6);
+    --glass-shadow: rgba(0, 0, 0, 0.5);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    cursor: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .heading-font {
+    font-family: 'Syne', sans-serif;
+}
+
+/* Mouse Glow */
+#cursor-glow {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 102, 255, 0.08) 0%, rgba(197, 160, 0, 0.05) 40%, transparent 70%);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease-out;
+    mix-blend-mode: multiply;
+}
+
+.dark #cursor-glow {
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(255, 215, 0, 0.05) 40%, transparent 70%);
+    mix-blend-mode: screen;
+}
+
+/* Custom Cursor Dot */
+#cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--neon-gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px var(--neon-gold);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Scroll Progress */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-gold));
+    z-index: 1000;
+    box-shadow: 0 0 10px rgba(197, 160, 0, 0.3);
+}
+
+.dark #scroll-progress {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Text Gradients */
+.gold-gradient {
+    background: linear-gradient(to right, #D4AF37, #AA7C11);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.dark .gold-gradient {
+    background: linear-gradient(to right, #FDB931, #FFD700);
+}
+
+.blue-gradient {
+    background: linear-gradient(to right, #0055FF, #0033CC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.dark .blue-gradient {
+    background: linear-gradient(to right, #00F0FF, #0080FF);
+}
+
+/* Premium Buttons */
+.btn-premium {
+    position: relative;
+    background: var(--glass-bg);
+    border: 1px solid rgba(197, 160, 0, 0.3);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+}
+.dark .btn-premium {
+    border-color: rgba(255, 215, 0, 0.3);
+    color: #ffffff;
+}
+
+.btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(197, 160, 0, 0.1), transparent);
+    transition: all 0.4s ease;
+}
+.dark .btn-premium::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+}
+
+.btn-premium:hover::before { left: 100%; }
+.btn-premium:hover {
+    border-color: var(--neon-gold);
+    box-shadow: 0 0 20px rgba(197, 160, 0, 0.2);
+    transform: translateY(-2px);
+}
+.dark .btn-premium:hover {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.btn-blue { border-color: rgba(0, 102, 255, 0.3); }
+.dark .btn-blue { border-color: rgba(0, 240, 255, 0.3); }
+.btn-blue::before { background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.1), transparent); }
+.dark .btn-blue::before { background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent); }
+.btn-blue:hover {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.2);
+}
+.dark .btn-blue:hover {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    border-radius: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.glass-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(197, 160, 0, 0.3);
+    box-shadow: 0 15px 30px var(--glass-shadow), 0 0 20px rgba(197, 160, 0, 0.05) inset;
+}
+.dark .glass-card:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 15px 30px var(--glass-shadow), 0 0 20px rgba(255, 215, 0, 0.1) inset;
+}
+
+/* Parallax Background */
+.parallax-bg {
+    background-image: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    background-attachment: fixed;
+    position: relative;
+    transition: background-image 0.5s ease;
+}
+.dark .parallax-bg {
+    background-image: radial-gradient(circle at center, #111 0%, #050505 100%);
+}
+
+.parallax-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+    opacity: 0.02;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+.dark .parallax-bg::after { opacity: 0.03; }
+
+/* Theme Logo Handling */
+.theme-logo {
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+.dark .theme-logo {
+    mix-blend-mode: screen;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--primary-bg); }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb { background: #333; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-gold); }
